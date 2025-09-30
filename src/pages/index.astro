@@ -1,7 +1,47 @@
 ---
 import JobTimeline from "../components/JobTimeline.astro";
 import Navbar from "../components/Navbar.astro";
+import SkillComponent from "../components/SkillComponent.astro";
 import Layout from "../layouts/Layout.astro";
+
+const skills: Skill[] = [
+  {
+    name: "Java",
+    iconUrl: "/java.svg",
+  },
+  {
+    name: "Php",
+    iconUrl: "/php.svg",
+  },
+  {
+    name: "Git",
+    iconUrl: "/git.svg",
+  },
+  {
+    name: "Typescript",
+    iconUrl: "/typescript.svg",
+  },
+  {
+    name: "Nodejs",
+    iconUrl: "/nodejs.svg",
+  },
+  {
+    name: "Mysql",
+    iconUrl: "/mysql.svg",
+  },
+  {
+    name: "Docker",
+    iconUrl: "/docker.svg",
+  },
+  {
+    name: "Angular",
+    iconUrl: "/angular.svg",
+  },
+  {
+    name: "Csharp",
+    iconUrl: "/csharp.svg",
+  },
+];
 ---
 
 <Layout>
@@ -9,12 +49,6 @@ import Layout from "../layouts/Layout.astro";
     class="h-dvh bg-[url('/fondo.jpg')] bg-cover bg-center flex flex-col justify-between"
   >
     <Navbar />
-
-    <div class="flex justify-center mb-10">
-      <a href="#about" class="p-6 bg-blue-600 fill-white rounded-full">
-        <img class="h-10" src="/down-arrow.svg" alt="" />
-      </a>
-    </div>
     <div class="flex flex-col items-center gap-1">
       <h2 class="text-xl md:text-2xl lg:text-3xl border-b text-center">
         Bienvenido a mi portfolio
@@ -24,22 +58,45 @@ import Layout from "../layouts/Layout.astro";
         Tecnico Universitario en Programacion
       </h3>
     </div>
+	<div class="flex justify-center mb-10">
+      <a href="#about" class="p-6 bg-blue-600 fill-white rounded-full">
+        <img class="h-10" src="/down-arrow.svg" alt="" />
+      </a>
+    </div>
   </header>
   <main>
     <section
       id="about"
-      class="bg-blue-400 flex flex-col md:flex-row gap-4 md:gap-12"
+      class="bg-blue-600 flex flex-col md:flex-row gap-4 md:gap-12 p-4"
     >
+      <article class="flex flex-col gap-2">
+        <h3 class="text-center text-lg md:text-xl text-white font-bold">
+          Habilidades Profesionales
+        </h3>
+        <div class="flex justify-center -mt-2 ">
+          <span class="text-center text-gray-300"
+            >Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum
+            voluptatum officia, neque dolorem tempora dolore amet molestias
+            veniam expedita nam assumenda optio saepe officiis repudiandae dolor
+            voluptatibus ex explicabo est?</span
+          >
+        </div>
+        <div class="flex justify-center gap-2 flex-wrap">
+          {skills.map((skill) => <SkillComponent skill={skill} />)}
+        </div>
+        <div class="flex flex-col gap1 text-gray-300">
+          <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem quod
+            quisquam dolor consequuntur perspiciatis sequi omnis unde sunt quam
+            optio ipsa suscipit maxime fugit, consequatur eveniet sint minus,
+            nobis distinctio?
+          </p>
+        </div>
+      </article>
       <article>
-        <h3 class="text-center text-lg md:text-xl text-white font-bold">Habilidades Profesionales</h3>
-		<span class="text-center text-gray-300">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum voluptatum officia, neque dolorem tempora dolore amet molestias veniam expedita nam assumenda optio saepe officiis repudiandae dolor voluptatibus ex explicabo est?</span>
-		<div class="flex justify-center"></div>
-		<div class="flex flex-col gap1 text-gray-300">
-			<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem quod quisquam dolor consequuntur perspiciatis sequi omnis unde sunt quam optio ipsa suscipit maxime fugit, consequatur eveniet sint minus, nobis distinctio?</p>
-		</div>
-	</article>
-      <article>
-        <h3 class="text-center text-lg md:text-xl text-white font-bold">Experiencia</h3>
+        <h3 class="text-center text-lg md:text-xl text-white font-bold mb-2">
+          Experiencia
+        </h3>
         <JobTimeline />
       </article>
     </section>
