@@ -1,6 +1,7 @@
 ---
 import JobTimeline from "../components/JobTimeline.astro";
 import Navbar from "../components/Navbar.astro";
+import Projects from "../components/Projects.astro";
 import SkillComponent from "../components/SkillComponent.astro";
 import Layout from "../layouts/Layout.astro";
 
@@ -42,6 +43,22 @@ const skills: Skill[] = [
     iconUrl: "/csharp.svg",
   },
 ];
+
+const projects: Project[] = [
+  {
+    title: "Sistema de ventas",
+    urlImg: "/sistemaventas.png",
+    description:
+      "Se desarrollo un sistema de ventas en csharp practicando interfaces y programacion orientada a objetos",
+    usedSkills: [
+      {
+        name: "csharp",
+        iconUrl: "/csharp.svg",
+      },
+    ],
+    link: "https://ventas.com",
+  },
+];
 ---
 
 <Layout>
@@ -58,7 +75,7 @@ const skills: Skill[] = [
         Tecnico Universitario en Programacion
       </h3>
     </div>
-	<div class="flex justify-center mb-10">
+    <div class="flex justify-center mb-10">
       <a href="#about" class="p-6 bg-blue-600 fill-white rounded-full">
         <img class="h-10" src="/down-arrow.svg" alt="" />
       </a>
@@ -73,7 +90,7 @@ const skills: Skill[] = [
         <h3 class="text-center text-lg md:text-xl text-white font-bold">
           Habilidades Profesionales
         </h3>
-        <div class="flex justify-center -mt-2 ">
+        <div class="flex justify-center -mt-2">
           <span class="text-center text-gray-300"
             >Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum
             voluptatum officia, neque dolorem tempora dolore amet molestias
@@ -99,6 +116,25 @@ const skills: Skill[] = [
         </h3>
         <JobTimeline />
       </article>
+    </section>
+    <section
+      id="projects"
+      class="max-w-screen-lg mx-auto grid place-content-center gap-12"
+    >
+      <div class="flex justify-center mt-8">
+        <h3
+          class="w-fit border-b border-b-blue-700 text-xl md:text-2xl lg:text-4xl font-semibold"
+        >
+          Proyectos
+        </h3>
+      </div>
+      <div class="w-full grid place-content-center gap-16">
+        {
+          projects.map((project, index) => (
+            <Projects project={project} index={index} />
+          ))
+        }
+      </div>
     </section>
   </main>
 </Layout>
