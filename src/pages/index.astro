@@ -1,4 +1,5 @@
 ---
+import JobTimeline from "../components/JobTimeline.astro";
 import Navbar from "../components/Navbar.astro";
 import Layout from "../layouts/Layout.astro";
 ---
@@ -25,15 +26,22 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </header>
   <main>
-	<section id="about" class="bg-blue-400 flex flex-col md:flex-row gap-4 md:gap-12 ">
-		<article>
-			<h3>Habilidades Profesionales</h3>
-		</article>
-		<article>
-			<h3>
-				Experiencia
-			</h3>
-		</article>
-	</section>
+    <section
+      id="about"
+      class="bg-blue-400 flex flex-col md:flex-row gap-4 md:gap-12"
+    >
+      <article>
+        <h3 class="text-center text-lg md:text-xl text-white font-bold">Habilidades Profesionales</h3>
+		<span class="text-center text-gray-300">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum voluptatum officia, neque dolorem tempora dolore amet molestias veniam expedita nam assumenda optio saepe officiis repudiandae dolor voluptatibus ex explicabo est?</span>
+		<div class="flex justify-center"></div>
+		<div class="flex flex-col gap1 text-gray-300">
+			<p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem quod quisquam dolor consequuntur perspiciatis sequi omnis unde sunt quam optio ipsa suscipit maxime fugit, consequatur eveniet sint minus, nobis distinctio?</p>
+		</div>
+	</article>
+      <article>
+        <h3 class="text-center text-lg md:text-xl text-white font-bold">Experiencia</h3>
+        <JobTimeline />
+      </article>
+    </section>
   </main>
 </Layout>
