@@ -1,0 +1,22 @@
+---
+import JobCard from "./JobCard.astro";
+
+const jobs = [
+  {
+    date: "Junio 2024 - Presente",
+    title: "Desarrollador Backend - Apequa Inc S.A.S",
+    description:
+      "Desarrollador Backend encargado del diseño y optimización de la base de datos para sistemas de mensajería en tiempo real, gestión de citas y suscripciones. Integración de pasarelas de pago (Mercado Pago) para pagos únicos y recurrentes, asegurando escalabilidad y alto rendimiento",
+  },
+  {
+    date: "Marzo 2025 - Agosto 2025",
+    title: "Desarrollador Fullstack - Buen Sabor",
+    description:
+      "Proyecto final de la Tecnicatura Universitaria en Programación, enfocado en el desarrollo completo de la estructura de base de datos, implementación de OAuth2 y JWT para seguridad, creación de panel de administración con gestión de stock y usuarios, e integración de pagos mediante Mercado Pago.",
+  },
+];
+---
+
+<ol class="relative border-s border-gray-200 dark:border-gray-700">
+  {jobs.map((job) => <JobCard job={job} />)}
+</ol>
