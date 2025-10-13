@@ -3,30 +3,41 @@ import NavbarElement from "./NavbarElement.astro";
 import { Image } from "astro:assets";
 ---
 
-<nav class="bg-white border-gray-200 dark:bg-gray-900">
+<nav
+  class="fixed top-0 w-full z-50 backdrop-blur-md bg-gradient-to-r from-blue-900/80 via-purple-900/80 to-blue-700/80 shadow-lg transition-all duration-500 border-b border-white/10"
+>
   <div
-    class="max-w-screen-xl flex flex-wrap items-center justify-between justify-evenly mx-auto p-4"
+    class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
   >
-    <div class="relative h-16 mr-36">
-      <Image
-        width="84"
-        height="84"
-        alt="logo"
-        src="/logo.jpg"
-        class="absolute object-contain object-center max-w-24 rounded-b-2xl px-6 md:px-0"
-      />
-    </div>
+    <!-- Logo -->
+    <a href="#inicio" class="flex items-center gap-2 group">
+      <div class="relative h-14 w-14 overflow-hidden rounded-2xl shadow-lg border border-white/20">
+        <Image
+          width="84"
+          height="84"
+          alt="logo"
+          src="/logo.jpg"
+          class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+        />
+      </div>
+      <span
+        class="hidden md:block text-white text-lg font-semibold tracking-wide drop-shadow-sm group-hover:text-purple-300 transition-all"
+      >
+        Julian Ortega
+      </span>
+    </a>
+
+    <!-- Botón hamburguesa (mobile) -->
     <button
       data-collapse-toggle="navbar-default"
       type="button"
-      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+      class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-200 rounded-lg md:hidden hover:bg-purple-700/40 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all duration-300"
       aria-controls="navbar-default"
       aria-expanded="false"
     >
-      <span class="sr-only">Open main menu</span>
+      <span class="sr-only">Abrir menú</span>
       <svg
-        class="w-5 h-5"
-        aria-hidden="true"
+        class="w-6 h-6"
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 17 14"
@@ -36,23 +47,110 @@ import { Image } from "astro:assets";
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
-          d="M1 1h15M1 7h15M1 13h15"></path>
+          d="M1 1h15M1 7h15M1 13h15"
+        ></path>
       </svg>
     </button>
-    <div class="hidden w-full md:flex gap-12 md:w-auto" id="navbar-default">
+
+    <!-- Menú -->
+    <div
+      class="hidden w-full md:flex gap-8 md:w-auto items-center"
+      id="navbar-default"
+    >
+      <!-- Links principales -->
       <ul
-        class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700"
+        class="flex flex-col md:flex-row md:space-x-8 p-4 md:p-0 mt-4 md:mt-0 rounded-lg bg-transparent font-medium tracking-wide text-gray-100"
       >
         <NavbarElement title="Inicio" href="#inicio" />
         <NavbarElement title="Proyectos" href="#projects" />
-        <NavbarElement title="Sobre mi" href="#about" />
+        <NavbarElement title="Sobre mí" href="#about" />
         <NavbarElement title="Contacto" href="#contact" />
       </ul>
-      <ul class="hidden md:flex gap-4">
-          <li class="p-1 hover:bg-blue-950 rounded-full fill-gray-700 hover:fill-white border border-gray-500 "><img class="w-4 h-4 fill-gray-700 hover:fill-white" src="/github.svg" alt="Git" /></li>
-          <li class="p-1 hover:bg-blue-950 rounded-full fill-gray-700 hover:fill-white border border-gray-500 "><img class="w-4 h-4 fill-gray-700 hover:fill-white" src="/linkedin.svg" alt="LinkedIn" /></li>
-          <li class="p-1 hover:bg-blue-950 rounded-full fill-gray-700 hover:fill-white border border-gray-500 "><img class="w-4 h-4 fill-gray-700 hover:fill-white" src="/whatsapp.svg" alt="WhatsApp" /></li>
-        </ul>
+
+      <!-- Íconos sociales -->
+      <ul class="hidden md:flex gap-3 ml-4">
+        <li
+          class="p-1.5 rounded-full border border-gray-500/40 bg-gray-900/40 hover:bg-gradient-to-r hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-md"
+        >
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <img
+              class="w-5 h-5 transition-transform duration-300 hover:scale-125"
+              src="/github.svg"
+              alt="GitHub"
+            />
+          </a>
+        </li>
+        <li
+          class="p-1.5 rounded-full border border-gray-500/40 bg-gray-900/40 hover:bg-gradient-to-r hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-md"
+        >
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="w-5 h-5 transition-transform duration-300 hover:scale-125"
+              src="/linkedin.svg"
+              alt="LinkedIn"
+            />
+          </a>
+        </li>
+        <li
+          class="p-1.5 rounded-full border border-gray-500/40 bg-gray-900/40 hover:bg-gradient-to-r hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-md"
+        >
+          <a
+            href="https://wa.me/5491112345678"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="w-5 h-5 transition-transform duration-300 hover:scale-125"
+              src="/whatsapp.svg"
+              alt="WhatsApp"
+            />
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
 </nav>
+
+<style>
+  nav {
+    backdrop-filter: blur(10px);
+  }
+
+  /* Animación sticky sutil al hacer scroll */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      --nav-blur: blur(12px);
+    }
+
+    nav {
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: linear-gradient(
+        to right,
+        rgba(17, 24, 39, 0.9),
+        rgba(67, 56, 202, 0.8)
+      );
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+  }
+</style>
+
+<script>
+  // Efecto sticky con cambio de color al hacer scroll
+  window.addEventListener("scroll", () => {
+    const nav = document.querySelector("nav");
+    if (nav) {
+      if (window.scrollY > 50) {
+        nav.classList.add("scrolled");
+      } else {
+        nav.classList.remove("scrolled");
+      }
+    }
+  });
+</script>

@@ -3,21 +3,50 @@ import "../styles/global.css";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro Basics</title>
+
+		<!-- Flowbite -->
 		<script src="../../node_modules/flowbite/dist/flowbite.min.js"></script>
+		<script is:inline src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+
+		<!-- Google Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 	</head>
-	<body>
+
+	<body class="relative font-['Roboto'] text-white min-h-screen overflow-x-hidden">
+
+		<!-- Fondo global -->
+		<div class="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950 via-blue-950 to-purple-950"></div>
+
+		<!-- Brillo sutil animado -->
+		<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_30%_20%,rgba(88,28,135,0.25),transparent_70%),radial-gradient(circle_at_70%_80%,rgba(30,64,175,0.25),transparent_70%)] animate-pulse-slow"></div>
+
+		<!-- Contenido -->
 		<slot />
-		<script is:inline src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+
+		<style>
+			@keyframes pulse-slow {
+				0%, 100% {
+					opacity: 0.6;
+					transform: scale(1);
+				}
+				50% {
+					opacity: 1;
+					transform: scale(1.05);
+				}
+			}
+			.animate-pulse-slow {
+				animation: pulse-slow 10s ease-in-out infinite;
+			}
+		</style>
 	</body>
 </html>
 

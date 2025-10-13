@@ -9,47 +9,93 @@ interface Props {
 
 const { index, project } = Astro.props;
 const { title, description, urlImg, usedSkills, link } = project;
-const itShouldBeReverse = index % 2 === 0;
 
-const className = itShouldBeReverse
-  ? "w-full flex flex-col items-center md:flex-row gap-4 md:gap-8 px-4 md:px-0 max-w-md mx-auto md:max-w-screen-md"
-  : "w-full flex flex-col items-center md:flex-row-reverse gap-4 md:gap-8 px-4 md:px-0 max-w-md mx-auto md:max-w-screen-md";
+const isEven = index % 2 === 0;
+
+const containerClass = `
+  relative w-full max-w-5xl mx-auto
+  flex flex-col md:flex-row ${isEven ? "" : "md:flex-row-reverse"}
+  items-center gap-10 p-8 md:p-12
+  rounded-3xl shadow-[0_0_40px_rgba(80,0,180,0.25)]
+  bg-gradient-to-br from-indigo-900/80 via-purple-800/70 to-blue-800/80
+  border border-white/10 backdrop-blur-2xl
+  transition-transform duration-500 hover:scale-[1.02] hover:shadow-[0_0_60px_rgba(120,50,255,0.3)]
+  animate-fade-in overflow-hidden
+`;
 ---
 
-<div class={className}>
-  <div class="w-full md:w-1/2 lg:w-6xl flex justify-center md:justify-start">
-    <Image
-      src={urlImg}
-      alt={`Imagen del proyecto ${title}`}
-      width={300}
-      height={200}
-      class="w-full max-w-xs md:max-w-sm object-contain rounded-lg shadow-md"
-    />
+<div class={containerClass}>
+  <!-- Imagen del proyecto -->
+  <div class="w-full md:w-1/2 flex justify-center relative">
+    <div
+      class="relative group w-full max-w-md rounded-2xl overflow-hidden shadow-lg"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-tr from-purple-700/20 to-blue-700/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+      ></div>
+
+      <Image
+        src={urlImg}
+        alt={`Imagen del proyecto ${title}`}
+        width={480}
+        height={320}
+        class="w-full h-auto object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+      />
+
+      <div
+        class="absolute inset-0 rounded-2xl bg-black/20 opacity-0 group-hover:opacity-60 transition-opacity duration-500"
+      ></div>
+    </div>
+
+    <!-- Glow decorativo -->
+    <div
+      class="absolute -z-10 blur-3xl opacity-40 bg-purple-700/40 w-[60%] h-[60%] rounded-full top-1/2 -translate-y-1/2 ${isEven ? 'left-0' : 'right-0'}"
+    ></div>
   </div>
 
-  <div class="w-full md:w-1/2 lg:w-6xl flex flex-col gap-3 md:gap-4">
-    <div class="flex flex-col">
-      <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray dark:text-gray-200">
+  <!-- Contenido -->
+  <div class="w-full md:w-1/2 flex flex-col gap-5 text-center md:text-left">
+    <div>
+      <h3
+        class="text-3xl md:text-4xl font-extrabold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
+      >
         {title}
       </h3>
       <a
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 underline italic text-sm md:text-base break-all"
+        class="text-purple-300 hover:text-white underline italic text-sm md:text-base transition-colors duration-300 break-all"
       >
         {link}
       </a>
     </div>
 
-    <div class="flex flex-wrap gap-2 mt-1">
+    <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-1">
       {usedSkills.map((usedSkill) => (
         <SkillComponent skill={usedSkill} />
       ))}
     </div>
 
-    <p class="text-gray-950 dark:text-gray-300 text-sm md:text-base mt-2">
+    <p class="text-gray-200 text-sm md:text-base leading-relaxed opacity-90">
       {description}
     </p>
   </div>
 </div>
+
+<style>
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+</style>

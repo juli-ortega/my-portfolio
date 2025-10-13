@@ -7,56 +7,24 @@ import SkillComponent from "../components/SkillComponent.astro";
 import Layout from "../layouts/Layout.astro";
 
 const skills: Skill[] = [
-  {
-    name: "Java",
-    iconUrl: "/java.svg",
-  },
-  {
-    name: "Php",
-    iconUrl: "/php.svg",
-  },
-  {
-    name: "Git",
-    iconUrl: "/git.svg",
-  },
-  {
-    name: "Typescript",
-    iconUrl: "/typescript.svg",
-  },
-  {
-    name: "Nodejs",
-    iconUrl: "/nodejs.svg",
-  },
-  {
-    name: "Mysql",
-    iconUrl: "/mysql.svg",
-  },
-  {
-    name: "Docker",
-    iconUrl: "/docker.svg",
-  },
-  {
-    name: "Angular",
-    iconUrl: "/angular.svg",
-  },
-  {
-    name: "Csharp",
-    iconUrl: "/csharp.svg",
-  },
+  { name: "Java", iconUrl: "/java.svg" },
+  { name: "Php", iconUrl: "/php.svg" },
+  { name: "Git", iconUrl: "/git.svg" },
+  { name: "Typescript", iconUrl: "/typescript.svg" },
+  { name: "Nodejs", iconUrl: "/nodejs.svg" },
+  { name: "Mysql", iconUrl: "/mysql.svg" },
+  { name: "Docker", iconUrl: "/docker.svg" },
+  { name: "Angular", iconUrl: "/angular.svg" },
+  { name: "Csharp", iconUrl: "/csharp.svg" },
 ];
 
 const projects: Project[] = [
   {
-    title: "Sistema de ventas",
+    title: "Sistema de Ventas",
     urlImg: "/sistemaventas.png",
     description:
-      "Se desarrollo un sistema de ventas en csharp practicando interfaces y programacion orientada a objetos",
-    usedSkills: [
-      {
-        name: "csharp",
-        iconUrl: "/csharp.svg",
-      },
-    ],
+      "Desarrollo de un sistema de gestión de ventas en C# utilizando principios de programación orientada a objetos y diseño de interfaces intuitivas.",
+    usedSkills: [{ name: "Csharp", iconUrl: "/csharp.svg" }],
     link: "https://ventas.com",
   },
 ];
@@ -64,143 +32,282 @@ const projects: Project[] = [
 
 <Layout>
   <header
-    class="h-dvh bg-[url('/fondo.jpg')] bg-cover bg-center flex flex-col justify-between"
+    class="h-dvh relative flex flex-col justify-between items-center text-center bg-gradient-to-br from-blue-900 via-purple-900 to-blue-700 overflow-hidden"
   >
     <Navbar />
-    <div class="flex flex-col items-center gap-1">
-      <h2 class="text-xl md:text-2xl lg:text-3xl border-b text-center text-white opacity-70">
-        Bienvenido a mi portfolio
-      </h2>
-      <h3 class="text-2xl md:text-3xl lg:text-4xl text-center text-white opacity-70">
-        Mi nombre es <span class="text-blue-600">Julian Ortega</span>, soy
-        Tecnico Universitario en Programacion
-      </h3>
+
+    <!-- Fondo animado -->
+    <div
+      class="absolute inset-0 overflow-hidden z-0 before:content-[''] before:absolute before:w-[300%] before:h-[300%] before:bg-[radial-gradient(circle,_rgba(255,255,255,0.05)_1px,_transparent_1px)] before:bg-[length:40px_40px] before:animate-bgMove"
+    >
     </div>
-    <div class="flex justify-center mb-10">
-      <a href="#about" class="p-6 bg-blue-600 fill-white rounded-full">
-        <img class="h-10" src="/down-arrow.svg" alt="" />
+
+    <div
+      class="flex flex-col items-center justify-center gap-4 px-4 z-10 text-white"
+    >
+      <h2
+        class="text-3xl md:text-4xl font-semibold drop-shadow-lg animate-fade-in-slow mt-40"
+      >
+        Bienvenido a mi
+        <span
+          class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400 font-bold"
+        >
+          Portfolio
+        </span>
+      </h2>
+      <h3
+        class="text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight animate-fade-up"
+      >
+        Soy <span class="text-purple-400 font-bold">Julian Ortega</span>
+      </h3>
+      <p
+        class="max-w-xl text-gray-200 text-base md:text-lg animate-fade-up delay-200"
+      >
+        Técnico Universitario en Programación con experiencia en desarrollo
+        fullstack, apasionado por crear soluciones tecnológicas funcionales y
+        modernas.
+      </p>
+    </div>
+
+    <div class="mb-10 z-10 animate-bounce">
+      <a
+        href="#about"
+        class="flex items-center justify-center p-5 rounded-full bg-gradient-to-r from-purple-700 to-blue-700 shadow-lg hover:scale-110 transition-transform duration-300"
+      >
+        <img class="h-8" src="/down-arrow.svg" alt="Ir hacia abajo" />
       </a>
     </div>
   </header>
+
   <main>
+    <!-- Sección habilidades -->
     <section
       id="about"
-      class="bg-blue-600 flex flex-col md:flex-row gap-4 md:gap-12 p-4"
+      class="bg-gradient-to-r from-blue-900 via-purple-900 to-blue-700 flex flex-col md:flex-row gap-10 p-8 md:p-12 rounded-xl shadow-xl mt-8 max-w-6xl mx-auto animate-fade-up"
     >
-      <article class="flex flex-col gap-2">
-        <h3 class="text-center text-lg md:text-xl text-white font-bold">
+      <article class="flex-1 flex flex-col gap-4 text-gray-200">
+        <h3 class="text-center text-2xl text-white font-bold drop-shadow-md">
           Habilidades Profesionales
         </h3>
-        <div class="flex justify-center -mt-2">
-          <span class="text-center text-gray-300"
-            >Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum
-            voluptatum officia, neque dolorem tempora dolore amet molestias
-            veniam expedita nam assumenda optio saepe officiis repudiandae dolor
-            voluptatibus ex explicabo est?</span
-          >
-        </div>
-        <div class="flex justify-center gap-2 flex-wrap">
-          {skills.map((skill) => <SkillComponent skill={skill} />)}
-        </div>
-        <div class="flex flex-col gap1 text-gray-300">
-          <p>
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem quod
-            quisquam dolor consequuntur perspiciatis sequi omnis unde sunt quam
-            optio ipsa suscipit maxime fugit, consequatur eveniet sint minus,
-            nobis distinctio?
-          </p>
+        <p class="text-center opacity-90">
+          Estas son algunas de las tecnologías con las que trabajo
+          frecuentemente, tanto en desarrollo backend como frontend, priorizando
+          buenas prácticas y escalabilidad.
+        </p>
+        <div class="flex justify-center gap-3 flex-wrap mt-4">
+          {
+            skills.map((skill) => (
+              <div class="hover:scale-110 transition-transform duration-300">
+                <SkillComponent skill={skill} />
+              </div>
+            ))
+          }
         </div>
       </article>
-      <article>
-        <h3 class="text-center text-lg md:text-xl text-white font-bold mb-2">
+
+      <article class="flex-1">
+        <h3
+          class="text-center text-2xl text-white font-bold mb-4 drop-shadow-md"
+        >
           Experiencia
         </h3>
         <JobTimeline />
       </article>
     </section>
+
+    <!-- Proyectos -->
     <section
       id="projects"
-      class="max-w-screen-lg mx-auto grid place-content-center gap-12"
+      class="max-w-screen-lg mx-auto grid place-content-center gap-16 mt-16 animate-fade-up"
     >
-      <div class="flex justify-center mt-8">
-        <h3
-          class="w-fit border-b border-b-blue-700 text-xl md:text-2xl lg:text-4xl font-semibold"
-        >
-          Proyectos
-        </h3>
-      </div>
-      <div class="w-full grid place-content-center gap-16">
+      <h3
+        class="text-center text-3xl md:text-4xl font-bold text-gray-800 drop-shadow-md border-b border-purple-700 w-fit mx-auto pb-2"
+      >
+        Proyectos
+      </h3>
+      <div class="grid gap-12">
         {
           projects.map((project, index) => (
-            <Projects project={project} index={index} />
+            <div class="hover:scale-[1.02] transition-transform duration-300">
+              <Projects project={project} index={index} />
+            </div>
           ))
         }
       </div>
     </section>
-    <section id="contact" class="bg-white dark:bg-gray-900 p-10 md:p-20">
+
+    <!-- Contacto -->
+    <section
+      id="contact"
+      class="relative bg-gradient-to-br from-indigo-950 via-purple-950 to-blue-900 py-20 px-8 md:px-20  shadow-2xl mt-24 overflow-hidden"
+    >
+      <!-- Círculos decorativos flotantes -->
       <div
-        class="rounded-lg bg-gray-800 py- lg:py-8 px-4 mx-auto max-w-screen-md "
+        class="absolute top-10 left-10 w-48 h-48 bg-purple-700/30 rounded-full blur-3xl animate-float-slow"
+      >
+      </div>
+      <div
+        class="absolute bottom-10 right-10 w-56 h-56 bg-indigo-700/40 rounded-full blur-3xl animate-float-slow-delayed"
+      >
+      </div>
+
+      <!-- Contenido -->
+      <div
+        class="relative z-10 max-w-2xl mx-auto bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl shadow-2xl p-10 md:p-14 animate-fade-up"
       >
         <h2
-          class="mb-4 text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white"
+          class="text-4xl md:text-5xl font-extrabold text-center text-white mb-6 tracking-tight drop-shadow-xl"
         >
-          Pongamonos en contacto!
+          <span
+            class="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent"
+          >
+            ¡Pongámonos en contacto!
+          </span>
         </h2>
-        <p
-          class="mb-8 lg:mb-16 font-light text-center text-gray-500 dark:text-gray-400 sm:text-xl"
-        >
-          Si tienes alguna consuta o simplemente quierer hablarme no dudes en
-          llenar el formuario para poder contactarme rapidamente!
+
+        <p class="text-center text-gray-300 text-lg mb-12 leading-relaxed">
+          ¿Tenés una idea, proyecto o colaboración en mente? ¡Escribime y te
+          responderé lo antes posible!
         </p>
+
         <form action="#" class="space-y-8">
+          <!-- Email -->
           <div>
             <label
               for="email"
-              class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-              >Correo</label
+              class="block mb-2 text-sm font-semibold text-gray-200 tracking-wide"
+              >Correo electrónico</label
             >
             <input
               type="email"
               id="email"
-              class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light"
-              placeholder="correo@gmai.com"
+              placeholder="nombre@correo.com"
               required
+              class="w-full p-4 rounded-lg border border-transparent bg-gray-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 shadow-inner"
             />
           </div>
+
+          <!-- Asunto -->
           <div>
             <label
               for="subject"
-              class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+              class="block mb-2 text-sm font-semibold text-gray-200 tracking-wide"
               >Asunto</label
             >
             <input
               type="text"
               id="subject"
-              class="block p-3 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 shadow-sm focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 dark:shadow-sm-light"
-              placeholder="Necesito saber mas sobre ti"
+              placeholder="Motivo del mensaje"
               required
+              class="w-full p-4 rounded-lg border border-transparent bg-gray-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 shadow-inner"
             />
           </div>
-          <div class="sm:col-span-2">
+
+          <!-- Mensaje -->
+          <div>
             <label
               for="message"
-              class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400"
-              >Descripcion</label
+              class="block mb-2 text-sm font-semibold text-gray-200 tracking-wide"
+              >Mensaje</label
             >
             <textarea
               id="message"
               rows="6"
-              class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-              placeholder="Dejame tu comentario..."></textarea>
+              placeholder="Contame en qué puedo ayudarte..."
+              required
+              class="w-full p-4 rounded-lg border border-transparent bg-gray-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-300 shadow-inner resize-none"
+            ></textarea>
           </div>
-          <button
-            type="submit"
-            class="py-3 px-5 text-sm font-medium text-center text-white rounded-lg bg-blue-700 sm:w-fit hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-primary-800"
-            >Enviar mensaje</button
-          >
+
+          <!-- Botón -->
+          <div class="flex justify-center">
+            <button
+              type="submit"
+              class="relative group overflow-hidden w-full md:w-auto px-8 py-4 font-semibold rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white shadow-lg shadow-purple-900/40 transition-all duration-500 hover:scale-105"
+            >
+              <span class="relative z-10 flex items-center gap-2">
+                ✉️ Enviar mensaje
+              </span>
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"
+              >
+              </div>
+            </button>
+          </div>
         </form>
-      </div >
+      </div>
+
+      <style>
+        @keyframes fade-up {
+          from {
+            opacity: 0;
+            transform: translateY(40px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .animate-fade-up {
+          animation: fade-up 1s ease-out both;
+        }
+
+        @keyframes float-slow {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
+        }
+
+        .animate-float-slow {
+          animation: float-slow 6s ease-in-out infinite;
+        }
+
+        .animate-float-slow-delayed {
+          animation: float-slow 8s ease-in-out infinite 1.5s;
+        }
+      </style>
     </section>
   </main>
+
   <Footer />
 </Layout>
+
+<style>
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in-slow {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes bgMove {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(-100px, -100px);
+    }
+  }
+  .animate-fade-up {
+    animation: fade-up 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .animate-fade-in-slow {
+    animation: fade-in-slow 1.5s ease-in-out both;
+  }
+</style>

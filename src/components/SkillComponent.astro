@@ -7,13 +7,20 @@ const { name, iconUrl } = Astro.props.skill;
 const id = crypto.randomUUID;
 ---
 
-<div class="p-2 hover:bg-gray-500/20 rounded-lg">
-  <img data-tooltip-target={id} src={iconUrl} alt="Skill" class="size-8 object-center" />
+<div
+  class="p-2 hover:bg-purple-700/20 rounded-lg transition-all duration-300 hover:scale-110 shadow-md"
+>
+  <img
+    data-tooltip-target={id}
+    src={iconUrl}
+    alt="Skill"
+    class="size-8 object-center transition-transform duration-300 hover:scale-125"
+  />
 
   <div
     id="tooltip-default"
     role="tooltip"
-    class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700"
+    class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-purple-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700"
   >
     {name}
     <div class="tooltip-arrow" data-popper-arrow></div>

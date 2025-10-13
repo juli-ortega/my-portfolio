@@ -1,18 +1,18 @@
 ---
-
 interface Props {
-   title: string,
-   href: string,
+  title: string;
+  href: string;
 }
-
 const { title, href } = Astro.props;
-
 ---
 
 <li>
   <a
     href={href}
-    class="block py-2 px-3 text-white hover:bg-custom-purple hover:text-white rounded-sm md:bg-transparent md:text-blue-700 md:p-0 dark:text-white md:dark:text-blue-500"
-    aria-current="page">{title}</a
+    class="block py-2 px-3 text-white hover:bg-gradient-to-r hover:from-purple-700 hover:to-blue-700 hover:text-white rounded-sm md:bg-transparent md:text-blue-300 md:p-0 dark:text-white md:dark:text-blue-300 transition-all duration-300 shadow-md relative
+    before:absolute before:bottom-0 before:left-0 before:w-0 before:h-1 before:bg-blue-400 before:transition-all before:duration-300 hover:before:w-full"
+    aria-current="page"
   >
+    {title}
+  </a>
 </li>
